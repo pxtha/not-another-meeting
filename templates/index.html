@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NotAnotherMeeting</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        textarea {
+            width: 100%;
+            height: 200px;
+            margin-bottom: 10px;
+        }
+        .results {
+            margin-top: 20px;
+            border-top: 1px solid #ccc;
+            padding-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <h1>NotAnotherMeeting</h1>
+    <p>Paste your meeting notes below and get a summary and action items.</p>
+    <form action="/summarize" method="post">
+        <textarea name="notes" placeholder="Paste your meeting notes here...">{{ .OriginalText }}</textarea>
+        <button type="submit">Summarize</button>
+    </form>
+
+    {{ if .Summary }}
+    <div class="results">
+        <h2>Summary</h2>
+        <pre>{{ .Summary }}</pre>
+
+        {{ if .ActionItems }}
+        <h2>Action Items</h2>
+        <pre>{{ .ActionItems }}</pre>
+        {{ end }}
+    </div>
+    {{ end }}
+
+    <footer>
+        <p> 
+        &copy; 2024 NotAnotherMeeting
+        </p>
+        <i>The website created by Nhat Quynh with help of AI</i>
+    </footer>
+</body>
+</html>
